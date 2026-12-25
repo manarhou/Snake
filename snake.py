@@ -19,6 +19,11 @@ class MovingEntity(Entity):
     def set_cell_size(cls, size):
         if not isinstance(size, int):
             raise ValueError("le Size,doit etre entier !")
+    def set_speed(cls, speed):
+        pass
+    
+    def set_direction(cls, dx,dy):
+        pass
 
                 
 
