@@ -18,12 +18,23 @@ class MovingEntity(Entity):
     @classmethod
     def set_cell_size(cls, size):
         if not isinstance(size, int):
-            raise ValueError("le Size,doit etre entier !")
+            raise ValueError("la taille doit etre entier !")
+        if size > 50 or size < 5:
+            raise ValueError("la taille doit etre entre 5 et 50")
+        if WIDTH%size != 0 or HEIGHT%size != 0:
+            raise ValueError("La taille doit diviser la longueur et la largeur de la fenetre de jeu")
+        else :
+            cls.CELL_SIZE = size
+            
     def set_speed(cls, speed):
         pass
     
     def set_direction(cls, dx,dy):
+        
         pass
+
+MovingEntity.set_cell_size(25)
+print(MovingEntity.CELL_SIZE)
 
 class Snake(MovingEntity):
     def __init__(self, x, y):
