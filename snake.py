@@ -1,4 +1,6 @@
 import pygame
+WIDTH = 600
+HEIGHT = 400
 
 class Entity:
     def update(self,game):
@@ -13,6 +15,12 @@ class MovingEntity(Entity):
     def __init__(self):
         self._dx = self.CELL_SIZE
         self._dy = 0
+    @classmethod
+    def set_cell_size(cls, size):
+        not isinstance(size, int)
+        raise ValueError("le Size,doit etre entier !")
+
+                
 
 
 
