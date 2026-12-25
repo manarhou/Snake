@@ -17,8 +17,8 @@ class MovingEntity(Entity):
         self._dy = 0
     @classmethod
     def set_cell_size(cls, size):
-        not isinstance(size, int)
-        raise ValueError("le Size,doit etre entier !")
+        if not isinstance(size, int):
+            raise ValueError("le Size,doit etre entier !")
 
                 
 
