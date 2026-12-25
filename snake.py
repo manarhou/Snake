@@ -34,10 +34,19 @@ class MovingEntity(Entity):
         else :
             cls.DEFAULT_SPEED = speed
     
-    def set_direction(cls, dx,dy):
-        
-        pass
+    def set_direction(self,dx,dy):
+        directions = [(0,-self.CELL_SIZE),(-self.CELL_SIZE,0),(0,self.CELL_SIZE),(self.CELL_SIZE,0)]
+        if (dx,dy) not in directions :
+            raise ValueError("Direction interdit")
+        else :
+            self._dx = dx
+            self._dy = dy
 
+        
+entity = MovingEntity()
+entity.set_direction(20, 0)
+
+print(entity._dx, entity._dy)
 
 class Snake(MovingEntity):
     def __init__(self, x, y):
