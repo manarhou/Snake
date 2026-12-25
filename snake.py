@@ -11,7 +11,6 @@ class Entity:
 class MovingEntity(Entity):
     CELL_SIZE = 20
     DEFAULT_SPEED = 10
-
     def __init__(self):
         self._dx = self.CELL_SIZE
         self._dy = 0
@@ -33,7 +32,6 @@ class MovingEntity(Entity):
             raise ValueError("la vitesse doit etre entre 1 et 30")
         else :
             cls.DEFAULT_SPEED = speed
-    
     def set_direction(self,dx,dy):
         directions = [(0,-self.CELL_SIZE),(-self.CELL_SIZE,0),(0,self.CELL_SIZE),(self.CELL_SIZE,0)]
         if (dx,dy) not in directions :
@@ -47,19 +45,19 @@ class Snake(MovingEntity):
         super().__init__()
         self._body = [(x, y)]
         self._grow_pending = 0
-        
     def head(self):
         return self._body[0]
-    
-    def body(self, x, y):
-        pass
-    
+    def body(self):
+        return tuple(self._body)
+    def grow(self, n=1):
+        self._grow_pending += n
+
         
                 
 
 
 snake = Snake(60, 40)
-print(snake.head())
+print(snake.body())
 
 
 
