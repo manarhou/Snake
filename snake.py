@@ -42,21 +42,24 @@ class MovingEntity(Entity):
             self._dx = dx
             self._dy = dy
 
-        
-entity = MovingEntity()
-entity.set_direction(20, 0)
-
-print(entity._dx, entity._dy)
-
 class Snake(MovingEntity):
     def __init__(self, x, y):
         super().__init__()
         self._body = [(x, y)]
         self._grow_pending = 0
+        
+    def head(self):
+        return self._body[0]
+    
+    def body(self, x, y):
+        pass
+    
+        
                 
 
 
-
+snake = Snake(60, 40)
+print(snake.head())
 
 
 
