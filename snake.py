@@ -78,8 +78,17 @@ class Snake(MovingEntity):
     def draw(self, screen):
         for x, y in self.body() :
             pygame.draw.rect(screen, "red", (x,y , self.CELL_SIZE, self.CELL_SIZE))
-
-                    
+class food(Entity):
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y 
+        
+    def pos(self):
+        return (self.x, self.y)
+    def respawn(self, occupied):
+        pass
+    def draw(self,screen):
+        pass
 
                 
                         
