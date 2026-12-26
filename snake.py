@@ -57,11 +57,17 @@ class Snake(MovingEntity):
         
         if new_head[0] < 0 or new_head[0] >= WIDTH or new_head[1]<0 or new_head[1] >= HEIGHT:
             print("Game Over")
-            pass
+            return
         
-        if (new_head[0], new_head[1]) in self._body:
-            print("Game Over")
-            pass
+        if self._grow_pending > 0 :
+            if (new_head[0], new_head[1]) in self._body:
+                print("Game Over")
+                return
+        else :
+            if (new_head[0], new_head[1]) in self._body[:-1]:
+                            print("Game Over")
+                            return
+        
                 
                         
                 
