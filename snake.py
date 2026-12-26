@@ -51,8 +51,19 @@ class Snake(MovingEntity):
         return tuple(self._body)
     def grow(self, n=1):
         self._grow_pending += n
-
+    def update(self, game):
+        x, y = self.head()
+        new_head = (x+self._dx,y+self._dy)
         
+        if new_head[0] < 0 or new_head[0] >= WIDTH or new_head[1]<0 or new_head[1] >= HEIGHT:
+            print("Game Over")
+            pass
+        
+        if (new_head[0], new_head[1]) in self._body:
+            print("Game Over")
+            pass
+                
+                        
                 
 
 
