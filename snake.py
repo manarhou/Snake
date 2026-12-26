@@ -2,6 +2,11 @@ import pygame
 WIDTH = 600
 HEIGHT = 400
 
+
+pygame.init()
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+
+
 class Entity:
     def update(self,game):
         pass
@@ -54,11 +59,9 @@ class Snake(MovingEntity):
     def update(self, game):
         x, y = self.head()
         new_head = (x+self._dx,y+self._dy)
-        
         if new_head[0] < 0 or new_head[0] >= WIDTH or new_head[1]<0 or new_head[1] >= HEIGHT:
             print("Game Over")
             return
-        
         if self._grow_pending > 0 :
             if (new_head[0], new_head[1]) in self._body:
                 print("Game Over")
@@ -67,25 +70,27 @@ class Snake(MovingEntity):
             if (new_head[0], new_head[1]) in self._body[:-1]:
                             print("Game Over")
                             return
-        
         self._body.insert(0, new_head)
+        if self._grow_pending > 0:
+            self._grow_pending -= 1
+        else :
+            self._body.pop()
+    def draw(self, screen):
+        for x, y in self.body() :
+            pygame.draw.rect(screen, "red", (x,y , self.CELL_SIZE, self.CELL_SIZE))
+
+                    
 
                 
                         
-                
-
-
-snake = Snake(60, 40)
-print(snake.body())
+            
 
 
 
 
-pygame.init()
 
-screen = pygame.display.set_mode((600, 400))
 
-pygame.draw.rect(screen, "red", (500, 500, 60, 20))
+
 
 pygame.display.flip()
 
