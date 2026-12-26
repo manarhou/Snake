@@ -68,6 +68,8 @@ class Snake(MovingEntity):
                             print("Game Over")
                             return
         
+        self._body.insert(0, new_head)
+
                 
                         
                 
