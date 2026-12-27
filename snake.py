@@ -58,6 +58,11 @@ class Snake(MovingEntity):
     def update(self, game):
         x, y = self.head()
         new_head = (x+self._dx,y+self._dy)
+        ####### CODE IA #######
+        ate = new_head == game.food.pos()
+        if ate:
+            self.grow(1)
+        ##############
         if new_head[0] < 0 or new_head[0] >= WIDTH or new_head[1]<0 or new_head[1] >= HEIGHT:
             print("Game Over")
             return
