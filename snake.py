@@ -1,4 +1,6 @@
 import pygame
+import random 
+
 WIDTH = 600
 HEIGHT = 400
 
@@ -85,8 +87,22 @@ class food(Entity):
         
     def pos(self):
         return (self.x, self.y)
+    ####### CODE IA #######
     def respawn(self, occupied):
-        pass
+        cell = MovingEntity.CELL_SIZE
+        free_cells = []
+        for x in range(0, WIDTH, cell):
+            for y in range(0, HEIGHT, cell):
+                if (x, y) not in occupied:
+                    free_cells.append((x, y))
+
+        if not free_cells:          # grille pleine
+            self.x = None
+            self.y = None
+            return False
+
+        self.x, self.y = random.choice(free_cells)
+        return True
     def draw(self,screen):
         pass
 
