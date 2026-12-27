@@ -55,6 +55,13 @@ class Snake(MovingEntity):
         return tuple(self._body)
     def grow(self, n=1):
         self._grow_pending += n
+    ####### CODE IA #######
+    def set_direction(self, dx, dy):
+        if len(self._body) > 1 and (dx, dy) == (-self._dx, -self._dy):
+            return False
+        super().set_direction(dx, dy)
+        return True
+    ##############
     def update(self, game):
         x, y = self.head()
         new_head = (x+self._dx,y+self._dy)
@@ -130,6 +137,7 @@ class Game:
         self.entities = [self.food, self.snake]
         self.game_over = False
         self.won = False
+        self.food.respawn(self.snake.body())
     ####### CODE IA #######
     def handle_events(self):
         turned = False                      # un seul virage par itération
