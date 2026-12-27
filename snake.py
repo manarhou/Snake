@@ -108,12 +108,11 @@ class food(Entity):
 
 
 class game:
-    def __init__(self):
+    def __init__(self):    
+        pygame.init()
+        screen = pygame.display.set_mode((WIDTH, HEIGHT))
         self.clock = pygame.time.Clock()
         self.score = 0
-    
-    pygame.init()
-    screen = pygame.display.set_mode((WIDTH, HEIGHT))
 
                         
             
