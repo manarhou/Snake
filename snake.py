@@ -147,6 +147,9 @@ class Game:
                 if event.key == pygame.K_ESCAPE:
                     self.running = False
 
+                elif self.game_over and event.key == pygame.K_r:
+                    self.reset()
+
                 elif not turned and not self.game_over:
                     cell = MovingEntity.CELL_SIZE
                     if event.key == pygame.K_UP:
@@ -173,6 +176,7 @@ class Game:
 
         if self.game_over:
             message = "VICTOIRE" if self.won else "GAME OVER"
+            message += " - R pour rejouer"
             texte = font.render(message, True, "white")
             self.screen.blit(texte, (WIDTH // 2 - 50, HEIGHT // 2))
 
