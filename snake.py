@@ -5,9 +5,6 @@ WIDTH = 600
 HEIGHT = 400
 
 
-pygame.init()
-screen = pygame.display.set_mode((WIDTH, HEIGHT))
-
 
 class Entity:
     def update(self,game):
@@ -110,7 +107,14 @@ class food(Entity):
             pygame.draw.rect(screen, "green", (self.x, self.y , MovingEntity.CELL_SIZE, MovingEntity.CELL_SIZE))
 
 
-                
+class game:
+    def __init__(self):
+        self.clock = pygame.time.Clock()
+        self.score = 0
+    
+    pygame.init()
+    screen = pygame.display.set_mode((WIDTH, HEIGHT))
+
                         
             
 
