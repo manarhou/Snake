@@ -159,6 +159,34 @@ class Game:
                         turned = self.snake.set_direction(-cell, 0)
                     elif event.key == pygame.K_RIGHT:
                         turned = self.snake.set_direction(cell, 0)
+    def update(self):
+        if not self.game_over:
+            for e in self.entities:
+                e.update(self)
+
+    def draw(self):
+        self.screen.fill("black")
+        for e in self.entities:
+            e.draw(self.screen)
+
+        font = pygame.font.Font(None, 30)
+        texte = font.render("Score : " + str(self.score), True, "white")
+        self.screen.blit(texte, (10, 10))
+
+        if self.game_over:
+            message = "VICTOIRE" if self.won else "GAME OVER"
+            texte = font.render(message, True, "white")
+            self.screen.blit(texte, (WIDTH // 2 - 50, HEIGHT // 2))
+
+        pygame.display.flip()
+
+    def run(self):
+        while self.running:
+            self.handle_events()
+            self.update()
+            self.draw()
+            self.clock.tick(MovingEntity.DEFAULT_SPEED)
+        pygame.quit()
      ##########################        
             
 
