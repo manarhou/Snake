@@ -79,6 +79,13 @@ class Snake(MovingEntity):
             self._grow_pending -= 1
         else :
             self._body.pop()
+        ####### CODE IA #######
+        if ate:
+            game.score += 1
+            if not game.food.respawn(self._body):
+                game.won = True
+                game.game_over = True
+        ##############
     def draw(self, screen):
         for x, y in self.body() :
             pygame.draw.rect(screen, "red", (x,y , self.CELL_SIZE, self.CELL_SIZE))
