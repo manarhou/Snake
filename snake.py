@@ -4,8 +4,6 @@ import random
 WIDTH = 600
 HEIGHT = 400
 
-
-
 class Entity:
     def update(self,game):
         pass
@@ -187,6 +185,15 @@ class Game:
             self.draw()
             self.clock.tick(MovingEntity.DEFAULT_SPEED)
         pygame.quit()
+    
+    def reset(self):
+        self.score = 0
+        self.snake = Snake(300, 200)
+        self.food = Food(100, 100)
+        self.food.respawn(self.snake.body())
+        self.entities = [self.food, self.snake]
+        self.game_over = False
+        self.won = False
      ##########################        
             
 if __name__ == "__main__":
