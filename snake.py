@@ -103,8 +103,12 @@ class food(Entity):
 
         self.x, self.y = random.choice(free_cells)
         return True
+    ##########################
+    
     def draw(self,screen):
-        pass
+        if self.x is not None and self.y is not None :
+            pygame.draw.rect(screen, "green", (self.x, self.y , MovingEntity.CELL_SIZE, MovingEntity.CELL_SIZE))
+
 
                 
                         
