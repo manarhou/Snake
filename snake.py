@@ -106,17 +106,40 @@ class Food(Entity):
         if self.x is not None and self.y is not None :
             pygame.draw.rect(screen, "green", (self.x, self.y , MovingEntity.CELL_SIZE, MovingEntity.CELL_SIZE))
 
-
-class game:
+class Game:
     def __init__(self):    
         pygame.init()
-        screen = pygame.display.set_mode((WIDTH, HEIGHT))
+        self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
         self.clock = pygame.time.Clock()
         self.score = 0
         self.snake = Snake(300,200)
-        self.food = Food
+        self.food = Food(100, 100)
+        self.running = True
+        self.entities = [self.food, self.snake]
+        self.game_over = False
+        self.won = False
+    ####### CODE IA #######
+    def handle_events(self):
+        turned = False                      # un seul virage par itération
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                self.running = False
 
-                        
+            elif event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_ESCAPE:
+                    self.running = False
+
+                elif not turned and not self.game_over:
+                    cell = MovingEntity.CELL_SIZE
+                    if event.key == pygame.K_UP:
+                        turned = self.snake.set_direction(0, -cell)
+                    elif event.key == pygame.K_DOWN:
+                        turned = self.snake.set_direction(0, cell)
+                    elif event.key == pygame.K_LEFT:
+                        turned = self.snake.set_direction(-cell, 0)
+                    elif event.key == pygame.K_RIGHT:
+                        turned = self.snake.set_direction(cell, 0)
+     ##########################        
             
 
 
@@ -125,9 +148,5 @@ class game:
 
 
 
-
-pygame.display.flip()
-
-pygame.time.wait(5000)
-
-pygame.quit()
+if __name__ == "__main__":
+    Game().run()
